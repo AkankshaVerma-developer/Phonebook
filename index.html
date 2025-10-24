@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #f1f1f1;
+      background-image: url("login.png");
+      background-position: center;
+      background-size: cover;
+      font-family: sans-serif;
+      margin-top: 40px;
+
+    }
+
+    h1 {
+      color: white;
+      font-family: 'Times New Roman', Times, serif;
+      text-align: center;
+      font-size: 80px;
+    }
+
+    form {
+      border: 3px solid #f1f1f1;
+    }
+
+    input[type=text],
+    input[type=password] {
+      width: 100%;
+      padding: 12px 20px;
+      margin: 8px 0;
+      display: inline-block;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #0c8f1d;
+      display: block;
+      text-align: center;
+      border-radius: 12px;
+      border: 2px solid #011b0a;
+      padding: 10px 60px;
+      outline: none;
+      color: white;
+      font-style: bold;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.25px;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Login Form</h1>
+
+  <form action="phonebook.html">
+
+    <div class="container">
+      <label for="uname"><b>Username</b></label>
+      <input type="text" placeholder="Enter Username" name="uname" required>
+
+      <label for="psw"><b>Password</b></label>
+      <input type="password" placeholder="Enter Password" name="psw" required>
+
+      <button type="submit">Login</button>
+    </div>
+  </form>
+
+</body>
+
+</html>

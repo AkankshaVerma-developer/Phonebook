@@ -1,0 +1,136 @@
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc= new Scanner(System.in);
+	    Toy[] t = new Toy[5];
+	    for(int i=0;i<5;i++)
+	    {
+	        int id = Integer.parseInt(sc.nextLine());
+	        String name = sc.nextLine();
+	        String cat = sc.nextLine();
+	        double prices = Double.parseDouble(sc.nextLine());
+	        double discounts = Double.parseDouble(sc.nextLine());
+	        t[i]= new Toy(id,name,cat,prices,discounts);
+	    }
+	    
+	    String category = sc.nextLine();
+	    String cat2=sc.nextLine();
+	    
+	    int t1 = countToyWithCategory(t,category);
+	    if(t1==0)
+	    {
+	        System.out.println("Category doesn't exists");
+	    }
+	    else
+	    {
+	        System.out.println(t1);
+	    }
+	    
+	    Toy t2 = findToyWithLeastPrice(t,cat2);
+	    if(t2==null)
+	    {
+	        System.out.println("No match found for the category");
+	    }
+	    else
+	    {
+	        System.out.println(t2.getToyId());
+	        System.out.println(t2.getToyName());
+	        System.out.println(t2.getCategory());
+	    }
+	 	
+	}
+	
+	public static int countToyWithCategory(Toy[] t, String category)
+	{
+	    int count=0;
+	    for(int i=0;i<t.length;i++)
+	    {
+	        if(t[i].getCategory().equalsIgnoreCase(category))
+	        {
+	            count++;
+	        }
+	    }
+	    return count;
+	   
+	}
+	
+	public static Toy findToyWithLeastPrice(Toy[] t, String category)
+	{
+	    List<Toy> list = new ArrayList<>();
+	    for(int i=0;i<t.length;i++)
+	    {
+	        if(t[i].getCategory().equalsIgnoreCase(category))
+	        {
+	            t[i].discount= (t[i].getPrice()*t[i].getDiscount())/100;
+	            t[i].price = t[i].getPrice()-t[i].discount;
+	            list.add(t[i]);
+	        }
+	    }
+	    if(list.size()>0)
+	    {
+	        Collections.sort(list,new Sort());
+	        Toy[] t2 = list.toArray(new Toy[list.size()]);
+	        
+	        return t2[0];
+	    }
+	    return null;
+	}
+}
+class Sort implements Comparator<Toy>
+{
+    public int compare(Toy t1, Toy t2)
+    {
+        if(t1.getPrice()>t2.getPrice())
+        {
+            return 1;
+        }
+        if(t1.getPrice()<t2.getPrice())
+        {
+            return -1;
+        }
+        return 0;
+    }
+}
+
+class Toy{
+    
+    int toyId;
+    String toyName;
+    String category;
+    public double price;
+    public double discount;
+    
+    Toy(int toyId, String toyName, String category, double price, double discount)
+    {
+        this.toyId=toyId;
+        this.toyName=toyName;
+        this.category=category;
+        this.price=price;
+        this.discount=discount;
+    }
+    
+    public int getToyId()
+    {
+        return this.toyId;
+    }
+    public String getToyName()
+    {
+        return this.toyName;
+    }
+    public String getCategory()
+    {
+        return this.category;
+    }
+    public double getPrice()
+    {
+        return this.price;
+    }
+    public double getDiscount()
+    {
+        return this.discount;
+    }
+}
+
+
+

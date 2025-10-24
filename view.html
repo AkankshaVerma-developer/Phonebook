@@ -1,0 +1,76 @@
+<html>
+
+<head>
+    <script>
+        // Called on body's `onload` event
+        function init() {
+            // Retrieving the text input's value which was stored into localStorage
+            var firstname = localStorage.getItem("viewfname");
+            // firstname=Ankita
+            var lastname = localStorage.getItem("viewlname");
+            var phone = localStorage.getItem("viewphone");
+            var mobile = localStorage.getItem("viewmob");
+            var address = localStorage.getItem("viewaddress");
+            var email = localStorage.getItem("viewemail");
+
+            // Writing the value in the html
+            document.getElementById("data1").innerHTML = firstname;
+            document.getElementById("data2").innerHTML = lastname;
+            document.getElementById("data3").innerHTML = phone;
+            document.getElementById("data4").innerHTML = mobile;
+            document.getElementById("data5").innerHTML = address;
+            document.getElementById("data6").innerHTML = email;
+
+        }
+
+    </script>
+    <style>
+        body {
+            background-image: url("show.png");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: white;
+            font-family: sans-serif;
+            margin-top: 40px;
+        }
+
+        #div1 {
+            font-size: 30px;
+            color: rgb(49, 7, 100);
+            text-align: center;
+
+        }
+
+        #div2 {
+            font-size: 60px;
+            color: red;
+            margin: 0 auto;
+            font-family: 'Times New Roman', Times, serif;
+
+        }
+
+        #div3 {
+            border: 3px solid #646464;
+
+        }
+    </style>
+</head>
+
+<body onload="init();">
+    <div id="div1">
+        <div id="div2">
+            Here's Your data
+        </div><br>
+        <div id="div3">
+            The First name is: <span id="data1">First Name</span><br><br>
+            The Last name is: <span id="data2">Last Name</span><br><br>
+            The Telephone number is: <span id="data3"> Telephone</span><br><br>
+            The Mobile number is: <span id="data4"> Mobile</span><br><br>
+            The Address is: <span id="data5"> Address</span><br><br>
+            The Email id is: <span id="data6"> Email</span><br><br>
+        </div>
+        <h1>Thank You.Please Visit Again</h1>
+    </div>
+
+</body>

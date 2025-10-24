@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Phonebook</title>
+
+    <h1>Phone Book</h1>
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+
+        }
+
+        h1 {
+            color: rgb(0, 255, 221);
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            font-size: 100px;
+        }
+
+        body {
+            background-image: url("phone.png");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: white;
+            font-family: sans-serif;
+            margin-top: 40px;
+        }
+
+        .regform {
+            width: 800px;
+            background-color: rgb(0, 0, 0, 6);
+            margin: auto;
+            color: #FFFFFF;
+            padding: 10px 0px 10px 0px;
+            text-align: center;
+            border-radius: 15px 15px 0px 0px;
+
+        }
+
+        form {
+            border: 3px solid #f1f1f1;
+        }
+
+        input[type=text],
+        input[type=number],
+        input[type=email],
+        input[type=textarea] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        #phone_submit {
+            background-color: #3BAF9F;
+            display: block;
+            text-align: center;
+            border-radius: 12px;
+            border: 2px solid #011b0a;
+            padding: 10px 60px;
+            outline: none;
+            color: white;
+            font-style: bold;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.25px;
+        }
+
+        #phone_submit:hover {
+            background-color: #088313;
+        }
+    </style>
+    <script type="text/javascript">
+
+        // Called on form's `onsubmit`
+        function tosubmit() {
+            // Getting the value of your text input
+            var fname = document.getElementById("firstname").value;
+            // fname=Ankita
+            var lname = document.getElementById("lastname").value;
+            var pnumber = document.getElementById("phone_number").value;
+            var mobnumber = document.getElementById("mobile_number").value;
+            var address = document.getElementById("address").value;
+            var email = document.getElementById("email").value;
+
+            // Storing the value above into localStorage
+            localStorage.setItem("viewfname", fname);
+            // viewfname=Ankita
+            localStorage.setItem("viewlname", lname);
+            localStorage.setItem("viewphone", pnumber);
+            localStorage.setItem("viewmob", mobnumber);
+            localStorage.setItem("viewaddress", address);
+            localStorage.setItem("viewemail", email);
+
+
+
+            return true;
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <form onsubmit="tosubmit();" action="view.html">
+        <div id="regform">
+
+            <h2><label id="firstlabel">First Name:</label></h2>
+            <input id="firstname" type="text" name="first_name" required><br>
+
+            <h2><label id="lastlabel">Last Name:</label></h2>
+            <input id="lastname" type="text" name="last_name" required><br>
+
+            <h2><label id="phonelabel">Phone Number:</label></h2>
+            <input id="phone_number" type="number" name="phone" required><br>
+
+            <h2><label id="mobilelabel">Mobile Number:</label></h2>
+            <input id="mobile_number" type="number" name="mobile" required><br>
+
+            <h2><label id="addresslabel">Address:</label></h2>
+            <input id="address" type="text" name="address"><br>
+
+            <h2><label id="emaillable">Email:</label></h2>
+            <input id="email" type="email" name="email"><br><br>
+
+            <input id="phone_submit" type="submit" value="Submit">
+
+
+        </div>
+    </form>
+
+</body>
+
+</html>

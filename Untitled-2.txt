@@ -1,0 +1,95 @@
+/******************************************************************************
+
+                            Online Java Compiler.
+                Code, Compile, Run and Debug java program online.
+Write your code in this editor and press "Run" button to execute it.
+
+*******************************************************************************/
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	  Scanner sc= new Scanner(System.in);
+	    Restaurant[] r = new Restaurant[4];
+	    for(int i=0;i<4;i++)
+	    {
+	        
+	        int id = Integer.parseInt(sc.nextLine());
+	        String name = sc.nextLine();
+	        String type = sc.nextLine();
+	        double avg = Double.parseDouble(sc.nextLine());
+	        int rat = Integer.parseInt(sc.nextLine());
+	        r[i]= new Restaurant(id,name,type,avg,rat);
+	    }
+	    double avgbill = Double.parseDouble(sc.nextLine());
+	    String type=sc.nextLine();
+	    int r1 = countOfRestuarant(r,avgbill);
+	    if(r1==0)
+	    {
+	        System.out.println("There is no such restauarants available");
+	    }
+	    else
+	    {
+	       System.out.println(r1);
+	    }
+	}
+	public static int countOfRestuarant(Restaurant[] r, double avg)
+	{
+	    int count=0;
+	    for(int i=0;i<r.length;i++)
+	    {
+	        if(r[i].getaverageBillPerPerson()<avg && r[i].getrating()<3)
+	        {
+	            count++;
+	        }
+	    }
+	    return count;
+	   
+	}
+	public static Restaurant[] countOfRestuarant(Restaurant[] r, String type)
+	{
+	    
+	   
+	}
+}
+class Restaurant{
+    
+    int restaurantId;
+    String restaurantName;
+    String resType;
+    double averageBillPerPerson;
+    int rating;
+    
+    Restaurant(int restaurantId, String restaurantName, String resType, double averageBillPerPerson, int rating)
+    {
+        this.restaurantId=restaurantId;
+        this.restaurantName=restaurantName;
+        this.resType=resType;
+        this.averageBillPerPerson=averageBillPerPerson;
+        this.rating=rating;
+    }
+    
+    public int getrestaurantId()
+    {
+        return this.restaurantId;
+    }
+    public String getrestaurantName()
+    {
+        return this.restaurantName;
+    }
+    public String getresType()
+    {
+        return this.resType;
+    }
+    public double getaverageBillPerPerson()
+    {
+        return this.averageBillPerPerson;
+    }
+    public int getrating()
+    {
+        return this.rating;
+    }
+}
+
+
+
